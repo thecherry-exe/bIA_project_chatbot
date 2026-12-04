@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>bIA | Detalhes do chamado</title>
+
+    <style>
+        :root {
+            color-scheme: light;
+            --navy: #39264f;
+            --navy-soft: #56366f;
+            --primary: #9b6bd3;
+            --primary-dark: #8050b8;
+            --primary-soft: #f3eafd;
+            --pink: #e98bb8;
+            --pink-soft: #fff0f7;
+            --bg: #fcf8fc;
+            --surface: #ffffff;
+            --text: #392d43;
+            --muted: #897b91;
+            --border: #eee3f0;
+            --success: #278765;
+            --warning: #a66a08;
+            --danger: #c45175;
+            --shadow: 0 12px 32px rgba(82, 48, 102, .08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(ellipse at top left, #fff0f7 0, transparent 36%), var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            min-height: 78px;
+            padding: 16px clamp(18px, 4vw, 56px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            color: #fff;
+            background: linear-gradient(115deg, #39264f 0%, #694582 58%, #a968a0 100%);
+            box-shadow: 0 4px 20px rgba(75, 43, 93, .16);
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .logo::before {
+            content: "b";
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            color: #fff;
+            background: linear-gradient(145deg, #f1a7cc, #b987e5);
+            font-size: 24px;
+            box-shadow: 0 5px 14px rgba(28, 13, 39, .2);
+        }
+
+        header span { color: #f8eefa; font-size: 13px; font-weight: 600; letter-spacing: .2px; }
+
+        main { width: min(1500px, 100%); margin: 0 auto; padding: clamp(22px, 4vw, 42px); }
+
+        .voltar {
+            display: inline-flex; align-items: center; gap: 9px; margin-bottom: 25px;
+            color: var(--primary-dark); font-size: 13px; font-weight: 750; text-decoration: none;
+            transition: color .2s, gap .2s;
+        }
+        .voltar:hover { color: #c05d99; gap: 13px; }
+
+        .titulo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 25px; }
+        h1 { margin: 0; color: var(--navy); font-size: clamp(23px, 3vw, 31px); font-weight: 800; letter-spacing: -.8px; }
+        h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--navy); font-size: 15px; font-weight: 800; letter-spacing: -.15px; }
+        h2::before { content: ""; width: 4px; height: 18px; border-radius: 4px; background: linear-gradient(180deg, var(--primary), var(--pink)); }
+
+        .status { display: inline-flex; align-items: center; padding: 9px 14px; border: 1px solid transparent; border-radius: 999px; font-size: 12px; font-weight: 750; letter-spacing: .1px; }
+        .em_triagem { background: #f0eaff; color: #7048a1; border-color: #e3d5f7; }
+        .aguardando_humano { background: #fff2df; color: #94600a; border-color: #f8e7bd; }
+        .em_atendimento { background: #fceaf4; color: #a34e83; border-color: #f5d4e7; }
+        .finalizado { background: #e6f7ef; color: #16764f; border-color: #cceedd; }
+        .desconhecido { background: #f0edf2; color: #655b6b; border-color: #e5dfe8; }
+
+        .layout { display: grid; grid-template-columns: minmax(280px, 350px) minmax(0, 1fr); gap: 22px; align-items: start; }
+        .card { min-width: 0; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+        .campo { padding: 0 0 15px; margin-bottom: 15px; border-bottom: 1px solid #f3eaf3; }
+        .campo:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+        .campo label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .55px; text-transform: uppercase; }
+        .campo strong { display: block; color: var(--text); font-size: 13px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+        .conteudo-texto { color: #66576f; font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+        .informacao { padding: 14px 0; border-bottom: 1px solid #f3eaf3; }
+        .informacao:first-child { padding-top: 0; }
+        .informacao:last-child { padding-bottom: 0; border-bottom: 0; }
+        .informacao strong { display: block; margin-bottom: 7px; color: #594365; font-size: 12px; font-weight: 800; }
+        .informacao p { margin: 0; color: #786a80; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+        .historico {
+            display: flex; flex-direction: column; gap: 14px; min-height: 360px; height: min(58vh, 620px);
+            padding: 20px; overflow-y: auto; border: 1px solid #f0e5f1; border-radius: 14px;
+            background: linear-gradient(145deg, #fff9fc, #f8f2fb); scroll-behavior: smooth;
+        }
+        .mensagem { max-width: min(82%, 650px); padding: 13px 16px; border: 1px solid transparent; border-radius: 14px; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 2px 6px rgba(68, 40, 78, .045); }
+        .mensagem.user { align-self: flex-start; border-color: #eee4f0; border-bottom-left-radius: 5px; background: #fff; }
+        .mensagem.assistant { align-self: flex-end; border-color: #e6d6f5; border-bottom-right-radius: 5px; background: #f1e8fb; }
+        .mensagem.human { align-self: flex-end; border-color: #f2d5e6; border-bottom-right-radius: 5px; background: #fff0f7; }
+        .mensagem.system { align-self: center; max-width: 95%; border-color: #e9e1eb; background: #f2eef4; color: #75697d; text-align: center; font-size: 11px; box-shadow: none; }
+        .autor { display: block; margin-bottom: 6px; color: #927b9c; font-size: 10px; font-weight: 800; letter-spacing: .45px; text-transform: uppercase; }
+        .data-mensagem { display: block; margin-top: 8px; color: #a18fa8; font-size: 10px; }
+
+        textarea { display: block; width: 100%; min-height: 105px; padding: 15px 16px; margin-top: 17px; resize: vertical; border: 1px solid #e8dceb; border-radius: 12px; outline: none; background: #fff; color: var(--text); font: inherit; font-size: 13px; line-height: 1.6; transition: border-color .2s, box-shadow .2s; }
+        textarea:focus { border-color: #bd91df; box-shadow: 0 0 0 3px rgba(155, 107, 211, .13); }
+        textarea:disabled { background: #f8f5f9; cursor: not-allowed; }
+        .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        button { min-height: 42px; padding: 11px 17px; border: 1px solid transparent; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; transition: transform .15s, background .2s, box-shadow .2s; }
+        button:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(75, 43, 93, .14); }
+        .btn-assumir { background: linear-gradient(110deg, #9564cc, #b47bd8); color: #fff; }
+        .btn-assumir:hover:not(:disabled) { background: linear-gradient(110deg, #8050b8, #a968c4); }
+        .btn-enviar { background: var(--success); color: #fff; }
+        .btn-finalizar { background: var(--danger); color: #fff; }
+        button:disabled { background: #f0ebf2; color: #a69aaa; cursor: not-allowed; }
+        .aviso { padding: 12px 14px; margin-top: 15px; border: 1px solid #eadff0; border-radius: 10px; background: #faf5fc; color: #806c8b; font-size: 11px; line-height: 1.6; }
+        .feedback { display: none; padding: 13px 15px; margin-top: 14px; border: 1px solid transparent; border-radius: 10px; font-size: 12px; line-height: 1.5; }
+        .feedback.sucesso { display: block; background: #eaf8ef; color: #176b49; border-color: #d0efdc; }
+        .feedback.erro { display: block; background: #fff0f3; color: #a83252; border-color: #f6d6e0; }
+        .feedback.info { display: block; background: #f2eafd; color: #7048a1; border-color: #e4d5f6; }
+        .vazio { margin: 0; color: #a092a9; font-size: 12px; }
+
+        @media (max-width: 900px) {
+            main { padding: 24px 18px; }
+            .layout { grid-template-columns: 1fr; }
+            .historico { height: 460px; }
+            aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+            aside .card:first-child { grid-row: span 2; }
+        }
+        @media (max-width: 560px) {
+            header { min-height: 66px; padding: 13px 17px; }
+            .logo { font-size: 23px; }
+            .logo::before { width: 34px; height: 34px; }
+            header span { font-size: 11px; text-align: right; }
+            main { padding: 20px 13px; }
+            .titulo { align-items: flex-start; flex-direction: column; }
+            .card { padding: 18px; border-radius: 14px; }
+            aside { display: block; }
+            .historico { height: 420px; min-height: 280px; padding: 13px; }
+            .mensagem { max-width: 94%; padding: 11px 13px; }
+            .acoes { display: grid; grid-template-columns: 1fr; }
+            .acoes button { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">bIA</div>
+
+        <span>Central de Atendimento</span>
+
+    </header>
+
+    <main>
+
+        <a href="/painel" class="voltar">
+            &larr; Voltar ao painel
+        </a>
+
+        <div class="titulo">
+
+            <h1 id="tituloChamado">
+                Carregando chamado...
+            </h1>
+
+            <span id="statusChamado"
+                  class="status desconhecido">
+                Carregando
+            </span>
+
+        </div>
+
+        <div class="layout">
+
+            <aside>
+
+                <div class="card">
+
+                    <h2>Dados do chamado</h2>
+
+                    <div class="campo">
+                        <label>Contato</label>
+                        <strong id="telefone">-</strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>Categoria</label>
+                        <strong id="categoria">-</strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>Criado em</label>
+                        <strong id="criadoEm">-</strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>Última atualização</label>
+                        <strong id="atualizadoEm">-</strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>Assumido em</label>
+                        <strong id="assumidoEm">-</strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>Perguntas realizadas</label>
+                        <strong id="quantidadePerguntas">-</strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>Motivo do encaminhamento</label>
+                        <strong id="motivo">-</strong>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Resumo inteligente</h2>
+
+                    <div id="resumo"
+                         class="conteudo-texto">
+                        Carregando...
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Informações coletadas</h2>
+
+                    <div id="informacoes"></div>
+
+                </div>
+
+            </aside>
+
+            <section>
+
+                <div class="card">
+
+                    <h2>Histórico da conversa</h2>
+
+                    <div id="historico"
+                         class="historico">
+                    </div>
+
+                    <textarea
+                        id="mensagem"
+                        placeholder="Digite sua mensagem..."
+                        disabled
+                    ></textarea>
+
+                    <div class="acoes">
+
+                        <button
+                            id="btnAssumir"
+                            class="btn-assumir"
+                            disabled
+                        >
+                            Assumir chamado
+                        </button>
+
+                        <button
+                            id="btnEnviar"
+                            class="btn-enviar"
+                            disabled
+                        >
+                            Enviar mensagem
+                        </button>
+
+                        <button
+                            id="btnFinalizar"
+                            class="btn-finalizar"
+                            disabled
+                        >
+                            Finalizar chamado
+                        </button>
+
+                    </div>
+
+                    <div id="feedback"
+                         class="feedback"
+                         role="status">
+                    </div>
+
+                    <div id="aviso"
+                         class="aviso">
+                        Carregando atendimento...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const parametros = new URLSearchParams(
+            window.location.search
+        );
+
+        const chamadoId = parametros.get("id");
+
+        const statusNomes = {
+
+            em_triagem: "Em triagem",
+
+            aguardando_humano: "Aguardando atendimento",
+
+            em_atendimento: "Em atendimento",
+
+            finalizado: "Finalizado"
+
+        };
+
+        const categoriasNomes = {
+
+            financeiro: "Financeiro",
+
+            comercial: "Comercial",
+
+            integracoes_api: "Integrações e API",
+                        chatbot_automacao: "Chatbot e automação",
+
+            whatsapp: "WhatsApp",
+
+            outros_canais: "Outros canais",
+
+            inteligencia_artificial: "Inteligência artificial",
+
+            atendimento_humano: "Atendimento humano",
+
+            acesso_plataforma: "Acesso à plataforma",
+
+            outros: "Outros"
+
+        };
+
+        let chamadoAtual = null;
+
+        let historicoAnterior = null;
+
+        let carregando = false;
+
+        let assumindo = false;
+
+        let intervalo = null;
+
+        let consultaValida = false;
+
+
+        function elemento(id) {
+
+            return document.getElementById(id);
+
+        }
+
+
+        function definirTexto(id, valor) {
+
+            elemento(id).textContent = valor;
+
+        }
+
+
+        function formatarData(data) {
+
+            if (!data) {
+
+                return "-";
+
+            }
+
+            const valor = new Date(data);
+
+            if (Number.isNaN(valor.getTime())) {
+
+                return "-";
+
+            }
+
+            return valor.toLocaleString("pt-BR");
+
+        }
+
+
+        function mostrarFeedback(texto, tipo) {
+
+            const feedback = elemento("feedback");
+
+            feedback.textContent = texto;
+
+            feedback.className = "feedback " + tipo;
+
+        }
+
+
+        function atualizarBotoes() {
+
+            const status = chamadoAtual?.status;
+
+            const botao = elemento("btnAssumir");
+
+            botao.disabled = (
+
+                assumindo ||
+
+                !consultaValida ||
+
+                status !== "aguardando_humano"
+
+            );
+
+            if (assumindo) {
+
+                botao.textContent = "Assumindo...";
+
+            } else if (status === "em_atendimento") {
+
+                botao.textContent = "Chamado assumido";
+
+            } else {
+
+                botao.textContent = "Assumir chamado";
+
+            }
+
+            // Estas funcionalidades serão implementadas
+            // nas próximas etapas.
+
+            elemento("btnEnviar").disabled = true;
+
+            elemento("btnFinalizar").disabled = true;
+
+            elemento("mensagem").disabled = true;
+
+            if (!consultaValida) {
+
+                definirTexto(
+                    "aviso",
+                    "Não foi possível confirmar o estado do chamado."
+                );
+
+                return;
+
+            }
+
+            const avisos = {
+
+                em_triagem:
+                    "O chatbot está realizando a triagem.",
+
+                aguardando_humano:
+                    "Este chamado está disponível para atendimento humano.",
+
+                em_atendimento:
+                    "Chamado assumido. O chatbot permanece em silêncio. " +
+                    "O envio de mensagens será habilitado na próxima fase.",
+
+                finalizado:
+                    "Este atendimento foi encerrado."
+
+            };
+
+            definirTexto(
+
+                "aviso",
+
+                avisos[status] || "Status desconhecido."
+
+            );
+
+        }
+
+
+        function renderizarHistorico(historico) {
+
+            const assinatura = JSON.stringify(historico);
+
+            if (assinatura === historicoAnterior) {
+
+                return;
+
+            }
+
+            const container = elemento("historico");
+
+            const primeiraConsulta = historicoAnterior === null;
+
+            const pertoDoFinal = (
+
+                container.scrollHeight -
+
+                container.scrollTop -
+
+                container.clientHeight
+
+            ) < 100;
+
+            const posicaoAnterior = container.scrollTop;
+
+            historicoAnterior = assinatura;
+
+            container.replaceChildren();
+
+            if (!historico.length) {
+
+                const vazio = document.createElement("p");
+
+                vazio.className = "vazio";
+
+                vazio.textContent = "Nenhuma mensagem registrada.";
+
+                container.appendChild(vazio);
+
+                return;
+
+            }
+
+            const autores = {
+
+                user: "Cliente",
+
+                assistant: "bIA",
+
+                human: "Equipe bIA",
+
+                system: "Sistema"
+
+            };
+
+            for (const mensagem of historico) {
+
+                const tipo = Object.hasOwn(
+                    autores,
+                    mensagem.role
+                ) ? mensagem.role : "system";
+
+                const caixa = document.createElement("div");
+
+                caixa.className = "mensagem " + tipo;
+
+                const autor = document.createElement("span");
+
+                autor.className = "autor";
+
+                autor.textContent = autores[tipo];
+
+                const texto = document.createElement("div");
+
+                texto.textContent = mensagem.content || "";
+
+                caixa.appendChild(autor);
+
+                caixa.appendChild(texto);
+
+                if (mensagem.data) {
+
+                    const data = document.createElement("span");
+
+                    data.className = "data-mensagem";
+
+                    data.textContent = formatarData(
+                        mensagem.data
+                    );
+
+                    caixa.appendChild(data);
+
+                }
+
+                container.appendChild(caixa);
+
+            }
+
+            if (primeiraConsulta || pertoDoFinal) {
+
+                container.scrollTop = container.scrollHeight;
+
+            } else {
+
+                container.scrollTop = posicaoAnterior;
+
+            }
+
+        }
+
+
+        function renderizarInformacoes(informacoes) {
+
+            const container = elemento("informacoes");
+
+            container.replaceChildren();
+
+            const registros = Object.entries(
+                informacoes || {}
+            );
+
+            if (!registros.length) {
+
+                const vazio = document.createElement("p");
+
+                vazio.className = "vazio";
+
+                vazio.textContent = "Nenhuma informação coletada.";
+
+                container.appendChild(vazio);
+
+                return;
+
+            }
+
+            for (const [chave, valor] of registros) {
+
+                const bloco = document.createElement("div");
+
+                bloco.className = "informacao";
+
+                const titulo = document.createElement("strong");
+
+                titulo.textContent = (
+
+                    chave === "descricao_inicial"
+
+                    ? "Descrição inicial"
+
+                    : chave === "solicitacao_atendimento_humano"
+
+                    ? "Solicitação de atendimento humano"
+
+                    : chave.replaceAll("_", " ")
+
+                );
+
+                const texto = document.createElement("p");
+
+                texto.textContent = (
+
+                    typeof valor === "object"
+
+                    ? JSON.stringify(valor)
+
+                    : String(valor ?? "-")
+
+                );
+
+                bloco.appendChild(titulo);
+
+                bloco.appendChild(texto);
+
+                container.appendChild(bloco);
+
+            }
+
+        }
+
+
+        function renderizarChamado(chamado) {
+
+            chamadoAtual = chamado;
+
+            consultaValida = true;
+
+            definirTexto(
+
+                "tituloChamado",
+
+                "Chamado #" + chamado.id.substring(0, 8)
+
+            );
+
+            const status = elemento("statusChamado");
+
+            const statusConhecido = Object.hasOwn(
+
+                statusNomes,
+
+                chamado.status
+
+            );
+
+            status.textContent = statusConhecido
+                            ? statusNomes[chamado.status]
+
+                : "Desconhecido";
+
+            status.className = "status " + (
+
+                statusConhecido
+
+                ? chamado.status
+
+                : "desconhecido"
+
+            );
+
+            definirTexto("telefone", chamado.telefone || "-");
+
+            definirTexto(
+
+                "categoria",
+
+                categoriasNomes[chamado.categoria]
+
+                || chamado.categoria
+
+                || "Não definida"
+
+            );
+
+            definirTexto(
+
+                "criadoEm",
+
+                formatarData(chamado.criado_em)
+
+            );
+
+            definirTexto(
+
+                "atualizadoEm",
+
+                formatarData(chamado.atualizado_em)
+
+            );
+
+            definirTexto(
+
+                "assumidoEm",
+
+                formatarData(chamado.assumido_em)
+
+            );
+
+            definirTexto(
+
+                "quantidadePerguntas",
+
+                chamado.perguntas ?? 0
+
+            );
+
+            definirTexto(
+
+                "motivo",
+
+                chamado.motivo_encaminhamento || "-"
+
+            );
+
+            definirTexto(
+
+                "resumo",
+
+                chamado.resumo || "Resumo ainda não disponível."
+
+            );
+
+            renderizarInformacoes(
+
+                chamado.informacoes || {}
+
+            );
+
+            renderizarHistorico(
+
+                chamado.historico || []
+
+            );
+
+            atualizarBotoes();
+
+        }
+
+
+        async function carregarChamado(forcar = false) {
+
+            if (!chamadoId || carregando) {
+
+                return false;
+
+            }
+
+            if (assumindo && !forcar) {
+
+                return false;
+
+            }
+
+            carregando = true;
+
+            try {
+
+                const resposta = await fetch(
+
+                    "/api/chamados/" +
+
+                    encodeURIComponent(chamadoId),
+
+                    {
+
+                        cache: "no-store",
+
+                        signal: AbortSignal.timeout(10000)
+
+                    }
+
+                );
+
+                if (resposta.status === 404) {
+
+                    clearInterval(intervalo);
+
+                    chamadoAtual = null;
+
+                    definirTexto(
+
+                        "tituloChamado",
+
+                        "Chamado não encontrado"
+
+                    );
+
+                    throw new Error("Chamado não encontrado.");
+
+                }
+
+                if (!resposta.ok) {
+
+                    throw new Error(
+
+                        "Não foi possível carregar o chamado."
+
+                    );
+
+                }
+
+                const chamado = await resposta.json();
+
+                renderizarChamado(chamado);
+
+                return true;
+
+            } catch (erro) {
+
+                consultaValida = false;
+
+                atualizarBotoes();
+
+                mostrarFeedback(erro.message, "erro");
+
+                return false;
+
+            } finally {
+
+                carregando = false;
+
+            }
+
+        }
+
+
+        async function assumirChamado() {
+
+            if (
+
+                assumindo ||
+
+                carregando ||
+
+                !consultaValida ||
+
+                !chamadoAtual ||
+
+                chamadoAtual.status !== "aguardando_humano"
+
+            ) {
+
+                return;
+
+            }
+
+            const confirmou = window.confirm(
+
+                "Deseja assumir este chamado para atendimento humano?"
+
+            );
+
+            if (!confirmou) {
+
+                return;
+
+            }
+
+            assumindo = true;
+
+            atualizarBotoes();
+
+            mostrarFeedback(
+
+                "Assumindo chamado...",
+
+                "info"
+
+            );
+
+            try {
+
+                const resposta = await fetch(
+
+                    "/api/chamados/" +
+
+                    encodeURIComponent(chamadoId) +
+
+                    "/assumir",
+
+                    {
+
+                        method: "POST",
+
+                        signal: AbortSignal.timeout(15000)
+
+                    }
+
+                );
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok || !dados.sucesso) {
+
+                    throw new Error(
+
+                        dados.erro ||
+
+                        "Não foi possível assumir o chamado."
+
+                    );
+
+                }
+
+                chamadoAtual.status = dados.status;
+
+                chamadoAtual.assumido_em = dados.assumido_em;
+
+                const atualizado = await carregarChamado(true);
+
+                if (atualizado) {
+
+                    mostrarFeedback(
+
+                        "Chamado assumido com sucesso!",
+
+                        "sucesso"
+
+                    );
+
+                } else {
+
+                    mostrarFeedback(
+
+                        "Chamado assumido. A atualização dos detalhes está pendente.",
+
+                        "info"
+
+                    );
+
+                }
+
+            } catch (erro) {
+
+                const atualizado = await carregarChamado(true);
+
+                mostrarFeedback(
+
+                    erro.message +
+
+                    (atualizado
+
+                        ? " O estado do chamado foi atualizado."
+
+                        : " Consulte novamente o chamado."),
+
+                    "erro"
+
+                );
+
+            } finally {
+
+                assumindo = false;
+
+                atualizarBotoes();
+
+            }
+
+        }
+
+
+        elemento("btnAssumir").addEventListener(
+
+            "click",
+
+            assumirChamado
+
+        );
+
+
+        if (!chamadoId) {
+
+            definirTexto(
+
+                "tituloChamado",
+
+                "Chamado inválido"
+
+            );
+
+            mostrarFeedback(
+
+                "Nenhum identificador de chamado informado.",
+
+                "erro"
+
+            );
+
+            atualizarBotoes();
+
+        } else {
+
+            intervalo = setInterval(
+
+                () => carregarChamado(),
+
+                5000
+
+            );
+
+            carregarChamado();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
